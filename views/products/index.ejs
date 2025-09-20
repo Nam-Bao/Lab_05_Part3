@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<h2>Products</h2>
+<a href="/products/new">Add Product</a>
+<ul>
+  <% products.forEach(p => { %>
+    <li>
+      <%= p.name %> - <%= p.price %> - <%= p.quantity %> - Supplier: <%= p.supplierId ? p.supplierId.name : '' %>
+      <a href="/products/edit/<%= p._id %>">Edit</a>
+      <form action="/products/delete/<%= p._id %>" method="POST" style="display:inline;">
+        <button type="submit">Delete</button>
+      </form>
+    </li>
+  <% }) %>
+</ul>
+<%- include('../partials/footer') %>
